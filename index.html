@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayan Mitra — BI &amp; AI Solutions</title>
+<meta name="description" content="Senior Manager, Business Intelligence &amp; Tools Enablement. BI, data pipelines, and AI-driven automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1220;
+    --surface: #131B2E;
+    --surface-2: #1A2338;
+    --border: #26304A;
+    --text: #E8ECF4;
+    --muted: #8B93A7;
+    --teal: #2DD4BF;
+    --amber: #F2B84B;
+    --coral: #F2705A;
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(45,212,191,0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(242,184,75,0.06), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,18,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+    max-width:1120px; margin:0 auto;
+  }
+  .nav-mark{
+    font-family:var(--font-display); font-weight:700; font-size:17px;
+    letter-spacing:0.01em;
+  }
+  .nav-mark span{ color:var(--teal); }
+  .nav-links{ display:flex; gap:28px; font-size:14px; color:var(--muted); }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-cta{
+    font-family:var(--font-mono); font-size:13px;
+    border:1px solid var(--border); border-radius:6px;
+    padding:7px 14px; color:var(--text);
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .nav-cta:hover{ border-color:var(--teal); color:var(--teal); }
+  @media (max-width:720px){ .nav-links{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:88px 0 40px; }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--teal);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--teal); box-shadow:0 0 0 4px rgba(45,212,191,0.15);
+  }
+  .hero h1{
+    font-family:var(--font-display); font-weight:800;
+    font-size:clamp(36px, 6vw, 60px); line-height:1.06;
+    letter-spacing:-0.02em; max-width:15ch;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--teal);
+  }
+  .hero-sub{
+    margin-top:22px; font-size:17px; color:var(--muted); max-width:56ch;
+  }
+  .hero-actions{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--font-mono); font-size:14px;
+    padding:12px 20px; border-radius:8px; border:1px solid transparent;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{ background:var(--teal); color:#08131A; font-weight:600; }
+  .btn-primary:hover{ transform:translateY(-1px); background:#3fe0cb; }
+  .btn-ghost{ border-color:var(--border); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* hero sparkline */
+  .hero-graphic{
+    margin-top:56px; border:1px solid var(--border); border-radius:12px;
+    background:var(--surface); padding:22px 22px 14px;
+    overflow:hidden;
+  }
+  .hero-graphic-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:var(--font-mono); font-size:12px; color:var(--muted);
+    margin-bottom:6px;
+  }
+  .hero-graphic-head b{ color:var(--text); font-weight:500; }
+  #sparkline path.line{
+    fill:none; stroke:var(--teal); stroke-width:2.4;
+    stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:draw 2.2s cubic-bezier(.65,0,.35,1) forwards .3s;
+  }
+  #sparkline path.fill{ fill:url(#sparkFill); opacity:0; animation:fadein 1.2s ease forwards 1.6s; }
+  #sparkline .forecast{
+    stroke:var(--amber); stroke-dasharray:5 5; stroke-width:2;
+    fill:none; opacity:0; animation:fadein .8s ease forwards 2.2s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes fadein{ to{ opacity:1; } }
+  @media (prefers-reduced-motion: reduce){
+    #sparkline path.line{ animation:none; stroke-dashoffset:0; }
+    #sparkline path.fill, #sparkline .forecast{ animation:none; opacity:1; }
+  }
+
+  /* ---------- KPI TICKER ---------- */
+  .kpi-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--border); border:1px solid var(--border); border-radius:12px;
+    overflow:hidden; margin-top:56px;
+  }
+  .kpi-tile{ background:var(--surface); padding:22px 20px; }
+  .kpi-num{
+    font-family:var(--font-mono); font-size:26px; font-weight:600;
+    color:var(--text);
+  }
+  .kpi-num.up{ color:var(--teal); }
+  .kpi-num.warn{ color:var(--coral); }
+  .kpi-label{ margin-top:6px; font-size:13px; color:var(--muted); }
+  @media (max-width:800px){ .kpi-strip{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{ padding:96px 0; border-top:1px solid var(--border); }
+  .section-head{ margin-bottom:48px; max-width:60ch; }
+  .section-tag{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--amber); margin-bottom:14px;
+  }
+  .section-head h2{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(26px,3.4vw,34px); letter-spacing:-0.01em;
+  }
+  .section-head p{ margin-top:14px; color:var(--muted); font-size:15.5px; }
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:22px;
+  }
+  @media (max-width:820px){ .project-grid{ grid-template-columns:1fr; } }
+  .project-grid > .project-card:first-child{ grid-column:1 / -1; }
+
+  .project-card{
+    border:1px solid var(--border); border-radius:14px; background:var(--surface);
+    overflow:hidden; display:flex; flex-direction:column;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .project-card:hover{ border-color:#37456c; transform:translateY(-2px); }
+  .project-media{
+    aspect-ratio:16/8; background:var(--surface-2); overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+  .project-grid > .project-card:first-child .project-media{ aspect-ratio:16/6; }
+  .project-media img{ width:100%; height:100%; object-fit:cover; }
+  .project-media.terminal{
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:13px; color:var(--teal);
+    padding:20px;
+  }
+  .project-media.terminal .term-box{ width:100%; }
+  .term-line{ color:var(--muted); margin-bottom:6px; }
+  .term-line b{ color:var(--text); font-weight:500; }
+  .term-q{ color:var(--text); }
+  .term-a{ color:var(--teal); }
+  .project-body{ padding:24px 26px 26px; }
+  .project-index{ font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-bottom:10px; }
+  .project-body h3{ font-family:var(--font-display); font-size:20px; font-weight:700; margin-bottom:10px; }
+  .project-body p{ color:var(--muted); font-size:14.5px; }
+  .project-stat{
+    margin-top:14px; font-family:var(--font-mono); font-size:13px; color:var(--amber);
+  }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .tag{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--muted);
+    border:1px solid var(--border); border-radius:5px; padding:4px 8px;
+  }
+  .project-link{
+    margin-top:20px; display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--font-mono); font-size:13px; color:var(--teal);
+  }
+  .project-link:hover{ text-decoration:underline; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:56px; }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; gap:36px; } }
+  .about-copy p{ color:var(--muted); font-size:15.5px; margin-bottom:16px; }
+  .about-copy strong{ color:var(--text); font-weight:600; }
+
+  .skill-group{ margin-bottom:22px; }
+  .skill-group h4{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:10px;
+  }
+  .skill-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-size:13px; padding:6px 12px; border-radius:20px;
+    background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+  }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{ border-top:1px solid var(--border); padding:64px 0 40px; }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:32px; flex-wrap:wrap;
+  }
+  footer h2{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(24px,3.6vw,36px); letter-spacing:-0.01em; max-width:14ch;
+  }
+  .footer-links{ display:flex; gap:22px; font-family:var(--font-mono); font-size:13.5px; }
+  .footer-links a{ color:var(--muted); }
+  .footer-links a:hover{ color:var(--teal); }
+  .footer-bottom{
+    margin-top:48px; padding-top:24px; border-top:1px solid var(--border);
+    display:flex; justify-content:space-between; color:var(--muted);
+    font-size:12.5px; font-family:var(--font-mono); flex-wrap:wrap; gap:10px;
+  }
+
+  /* scroll reveal */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <div class="nav-mark">AYAN<span>·</span>MITRA</div>
+    <nav class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch →</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none; padding-top:88px;">
+    <p class="eyebrow">Senior Manager · Business Intelligence &amp; Tools Enablement</p>
+    <h1>I turn scattered data into decisions people <em>actually act on.</em></h1>
+    <p class="hero-sub">
+      10+ years across BI, data analytics, and process optimization — building
+      reporting systems, forecasting models, and AI-driven automation
+      (including Claude-based tools) for global CX clients at Telus Digital
+      and beyond.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/ayan-mitra/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/ayanm1990" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <div class="hero-graphic reveal">
+      <div class="hero-graphic-head">
+        <span>Monthly demand — <b>actual vs. forecast</b></span>
+        <span>MAPE <b style="color:var(--teal)">3.1%</b></span>
+      </div>
+      <svg id="sparkline" viewBox="0 0 900 220" width="100%" height="180" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="fill" d="M0,150 L60,140 L120,120 L180,128 L240,100 L300,108 L360,80 L420,90 L480,64 L540,74 L600,50 L660,58 L720,40 L720,220 L0,220 Z"/>
+        <path class="line" d="M0,150 L60,140 L120,120 L180,128 L240,100 L300,108 L360,80 L420,90 L480,64 L540,74 L600,50 L660,58 L720,40"/>
+        <path class="forecast" d="M720,40 L780,46 L840,30 L900,34"/>
+      </svg>
+    </div>
+
+    <div class="kpi-strip reveal">
+      <div class="kpi-tile">
+        <div class="kpi-num up">60%</div>
+        <div class="kpi-label">fewer ad hoc data requests after launching an AI chatbot</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-num up">3.1%</div>
+        <div class="kpi-label">forecast error (MAPE) on a 6-month holdout</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-num warn">3.7×</div>
+        <div class="kpi-label">churn-risk multiplier found for low-CSAT tickets</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-num">10+</div>
+        <div class="kpi-label">years across BI, controlling &amp; process optimization</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head reveal">
+      <p class="section-tag">Selected work</p>
+      <h2>Five projects, one thread: data → insight → action</h2>
+      <p>Built with synthetic data to keep client work confidential — each one mirrors a real problem I've solved in BI and CX roles.</p>
+    </div>
+
+    <div class="project-grid">
+
+      <div class="project-card reveal">
+        <div class="project-media terminal">
+          <div class="term-box">
+            <div class="term-line">$ python app.py</div>
+            <div class="term-line term-q">Q: What was APAC revenue in 2024, by product?</div>
+            <div class="term-line" style="color:#5b6785;">   (generated: df[(df.region=='APAC') &amp; (df.date.dt.year==2024)].groupby('product').revenue.sum())</div>
+            <div class="term-line term-a">A: AI Insights Module   184,532.10</div>
+            <div class="term-line term-a">   Analytics Suite      201,044.55</div>
+            <div class="term-line term-a">   Reporting Pro        193,876.40</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-index">01 — AI Data Assistant</div>
+          <h3>Ask your data a question, get the answer and the code</h3>
+          <p>A natural-language interface built on the Claude API — the public version of an internal chatbot I designed at Telus Digital that cut ad hoc analyst requests by 60%. Every answer shows the exact pandas expression used, so nothing is a black box.</p>
+          <div class="tags">
+            <span class="tag">Claude API</span>
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+          </div>
+          <a class="project-link" href="https://github.com/ayanm1990/ai-data-assistant" target="_blank" rel="noopener">View repository →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-media"><img src="assets/etl-thumb.png" alt="Bar chart of total MRR by region"></div>
+        <div class="project-body">
+          <div class="project-index">02 — BI ETL Pipeline</div>
+          <h3>Messy sources in, analysis-ready model out</h3>
+          <p>Python pipeline joining a CRM export and support-ticket export — standardizing inconsistent region labels and date formats — into one clean account model ready for Power BI or Tableau.</p>
+          <div class="project-stat">500 accounts processed end-to-end</div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL logic</span>
+            <span class="tag">ETL</span>
+          </div>
+          <a class="project-link" href="https://github.com/ayanm1990/bi-etl-pipeline" target="_blank" rel="noopener">View repository →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-media"><img src="assets/cx-thumb.png" alt="Bar chart of churn rate by CSAT band"></div>
+        <div class="project-body">
+          <div class="project-index">03 — CX Analytics Dashboard</div>
+          <h3>Where CSAT drops, churn risk triples</h3>
+          <p>Analyzed 3,000 support tickets across channel, region, and issue type. Tickets with CSAT below 3 churn at 3.7× the rate of high-CSAT tickets — a clear case for a proactive save-play.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">CX Analytics</span>
+          </div>
+          <a class="project-link" href="https://github.com/ayanm1990/cx-analytics-dashboard" target="_blank" rel="noopener">View repository →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-media"><img src="assets/forecast-thumb.png" alt="Line chart of actual vs forecast demand"></div>
+        <div class="project-body">
+          <div class="project-index">04 — Demand Forecasting</div>
+          <h3>An explainable forecast, not a black box</h3>
+          <p>Trend + seasonality regression, chosen deliberately over a heavier ML model — a number a Finance or Leadership audience can interrogate and trust, evaluated honestly on a holdout period.</p>
+          <div class="project-stat">3.1% MAPE on 6-month holdout</div>
+          <div class="tags">
+            <span class="tag">scikit-learn</span>
+            <span class="tag">Forecasting</span>
+          </div>
+          <a class="project-link" href="https://github.com/ayanm1990/demand-forecasting-model" target="_blank" rel="noopener">View repository →</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-media"><img src="assets/automation-thumb.jpg" alt="Auto-generated PowerPoint business review slide"></div>
+        <div class="project-body">
+          <div class="project-index">05 — Weekly Review Automation</div>
+          <h3>The deck builds itself every Monday</h3>
+          <p>Reads a KPI export and auto-generates a full PowerPoint business review — summary table, per-team charts, and status flags — the same idea behind the AppSheet/Apps Script tools I've shipped at work.</p>
+          <div class="tags">
+            <span class="tag">python-pptx</span>
+            <span class="tag">Automation</span>
+          </div>
+          <a class="project-link" href="https://github.com/ayanm1990/weekly-review-automation" target="_blank" rel="noopener">View repository →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="section-tag">About</p>
+        <h2 style="font-family:var(--font-display); font-weight:700; font-size:clamp(26px,3.4vw,34px); letter-spacing:-0.01em; margin-bottom:22px;">A decade turning process problems into working systems</h2>
+        <p>I'm <strong>Ayan Mitra</strong>, currently Senior Manager of Business Intelligence &amp; Tools Enablement at <strong>Telus Digital</strong> in Essen, Germany, where I lead a cross-country team building BI solutions for global CX clients.</p>
+        <p>My path here ran through performance controlling at <strong>Schaeffler AG</strong> and <strong>ThyssenKrupp Elevators</strong>, and project/BI work at <strong>Tata Consultancy Services</strong> — but the thread has always been the same: find the inefficiency, build the tool or workflow that fixes it, and make sure leadership can see what's actually happening in the business.</p>
+        <p>Lately that means combining CX transformation with AI — using Claude and other AI platforms alongside predictive analytics to modernize reporting and cut manual effort.</p>
+      </div>
+      <div class="reveal">
+        <div class="skill-group">
+          <h4>BI &amp; Analytics</h4>
+          <div class="skill-chips">
+            <span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Looker</span>
+            <span class="chip">BigQuery</span><span class="chip">SQL</span><span class="chip">Excel/VBA</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Data &amp; AI</h4>
+          <div class="skill-chips">
+            <span class="chip">Python</span><span class="chip">Claude / LLM automation</span>
+            <span class="chip">Predictive analytics</span><span class="chip">ETL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Delivery</h4>
+          <div class="skill-chips">
+            <span class="chip">Agile / Scrum</span><span class="chip">Lean Six Sigma — Green Belt</span>
+            <span class="chip">Cross-country teams</span><span class="chip">CX &amp; Solution Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-inner">
+      <h2>Let's talk about your data.</h2>
+      <div class="footer-links">
+        <a href="mailto:ayanmitra.official@gmail.com">Email ↗</a>
+        <a href="https://linkedin.com/in/ayan-mitra/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/ayanm1990" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Ayan Mitra — Essen, Germany</span>
+      <span>Built with data, not templates.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  items.forEach(i => io.observe(i));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131B2E"/>
+      <stop offset="100%" stop-color="#0B1220"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="60%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#F2705A" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#F2705A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots3" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#26304A"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg3)"/>
+  <rect width="800" height="500" fill="url(#dots3)" opacity="0.5"/>
+  <rect width="800" height="500" fill="url(#glow3)"/>
+
+  <!-- baseline -->
+  <line x1="140" y1="380" x2="660" y2="380" stroke="#26304A" stroke-width="2"/>
+
+  <!-- bars: CSAT band vs churn rate -->
+  <g>
+    <rect x="170" y="300" width="60" height="80" rx="6" fill="#8B93A7" opacity="0.5"/>
+    <rect x="260" y="260" width="60" height="120" rx="6" fill="#8B93A7" opacity="0.6"/>
+    <rect x="350" y="220" width="60" height="160" rx="6" fill="#8B93A7" opacity="0.7"/>
+    <rect x="440" y="120" width="60" height="260" rx="6" fill="#F2705A"/>
+    <rect x="530" y="160" width="60" height="220" rx="6" fill="#8B93A7" opacity="0.6"/>
+  </g>
+
+  <!-- highlight callout on the coral bar -->
+  <g transform="translate(400,70)">
+    <path d="M70,20 L70,60" stroke="#F2705A" stroke-width="2"/>
+    <rect x="0" y="0" width="140" height="34" rx="17" fill="#0B1220" stroke="#F2705A" stroke-width="1.4"/>
+    <text x="70" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#F2705A">3.7&#215; churn</text>
+  </g>
+
+  <text x="200" y="405" font-family="IBM Plex Mono, monospace" font-size="12" fill="#8B93A7">low CSAT</text>
+  <text x="540" y="405" font-family="IBM Plex Mono, monospace" font-size="12" fill="#8B93A7">high CSAT</text>
+</svg>

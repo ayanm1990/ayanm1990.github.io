@@ -167,50 +167,102 @@
   }
   .section-head p{ margin-top:14px; color:var(--muted); font-size:15.5px; }
 
-  /* ---------- PROJECTS ---------- */
+  /* ---------- PROJECTS: Netflix-style hover showcards ---------- */
   .project-grid{
-    display:grid; grid-template-columns:repeat(2,1fr); gap:22px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
   }
-  @media (max-width:820px){ .project-grid{ grid-template-columns:1fr; } }
-  .project-grid > .project-card:first-child{ grid-column:1 / -1; }
+  @media (max-width:980px){ .project-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .project-grid{ grid-template-columns:1fr; } }
 
-  .project-card{
-    border:1px solid var(--border); border-radius:14px; background:var(--surface);
-    overflow:hidden; display:flex; flex-direction:column;
-    transition:border-color .18s ease, transform .18s ease;
+  .showcard{
+    position:relative; border-radius:14px; overflow:hidden;
+    aspect-ratio:16/10; background:var(--surface);
+    border:1px solid var(--border);
+    transform:scale(1); transform-origin:center;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .4s ease;
   }
-  .project-card:hover{ border-color:#37456c; transform:translateY(-2px); }
-  .project-media{
-    aspect-ratio:16/8; background:var(--surface-2); overflow:hidden;
-    border-bottom:1px solid var(--border);
+  .showcard img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    transition:transform .6s ease;
   }
-  .project-grid > .project-card:first-child .project-media{ aspect-ratio:16/6; }
-  .project-media img{ width:100%; height:100%; object-fit:cover; }
-  .project-media.terminal{
-    display:flex; align-items:center; justify-content:center;
-    font-family:var(--font-mono); font-size:13px; color:var(--teal);
-    padding:20px;
+  .showcard:hover,
+  .showcard:focus-within{
+    transform:scale(1.06);
+    z-index:6;
+    border-color:#37456c;
+    box-shadow:0 26px 50px -16px rgba(0,0,0,.65), 0 0 0 1px rgba(45,212,191,0.15);
   }
-  .project-media.terminal .term-box{ width:100%; }
-  .term-line{ color:var(--muted); margin-bottom:6px; }
-  .term-line b{ color:var(--text); font-weight:500; }
-  .term-q{ color:var(--text); }
-  .term-a{ color:var(--teal); }
-  .project-body{ padding:24px 26px 26px; }
-  .project-index{ font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-bottom:10px; }
-  .project-body h3{ font-family:var(--font-display); font-size:20px; font-weight:700; margin-bottom:10px; }
-  .project-body p{ color:var(--muted); font-size:14.5px; }
-  .project-stat{
-    margin-top:14px; font-family:var(--font-mono); font-size:13px; color:var(--amber);
+  .showcard:hover img,
+  .showcard:focus-within img{ transform:scale(1.05); }
+
+  .showcard .scrim{
+    position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(11,18,32,0) 28%, rgba(11,18,32,.5) 60%, rgba(11,18,32,.94) 100%);
+    transition:background .35s ease;
   }
-  .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .showcard:hover .scrim,
+  .showcard:focus-within .scrim{
+    background:linear-gradient(180deg, rgba(11,18,32,.15) 0%, rgba(11,18,32,.75) 45%, rgba(11,18,32,.97) 100%);
+  }
+
+  .showcard .index-tag{
+    position:absolute; top:14px; left:14px;
+    font-family:var(--font-mono); font-size:11px; color:var(--muted);
+    background:rgba(11,18,32,.55); border:1px solid var(--border);
+    padding:4px 10px; border-radius:20px; backdrop-filter:blur(6px);
+  }
+
+  .showcard .content{
+    position:absolute; left:20px; right:20px; bottom:18px;
+  }
+  .showcard .content h3{
+    font-family:var(--font-display); font-weight:700; font-size:19px; letter-spacing:-0.005em;
+  }
+  .showcard .base-tags{
+    margin-top:10px; display:flex; flex-wrap:wrap; gap:7px;
+    opacity:1; max-height:40px; transition:opacity .25s ease, max-height .25s ease;
+  }
+  .showcard .detail{
+    opacity:0; max-height:0; overflow:hidden;
+    transition:opacity .3s ease .05s, max-height .35s ease;
+  }
+  .showcard:hover .base-tags,
+  .showcard:focus-within .base-tags{ opacity:0; max-height:0; }
+  .showcard:hover .detail,
+  .showcard:focus-within .detail{ opacity:1; max-height:200px; }
+
+  .showcard .detail p{ color:var(--muted); font-size:13.5px; margin:10px 0 8px; }
+  .showcard .detail .project-stat{ margin:0 0 10px; font-size:12.5px; }
+  .showcard .detail .links{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  @media (max-width:600px){
+    /* No hover on touch: show full detail permanently instead of gating on :hover */
+    .showcard .base-tags{ display:none; }
+    .showcard .detail{ opacity:1; max-height:none; position:static; padding-top:8px; }
+    .showcard .content{ position:relative; padding:16px 4px 4px; }
+    .showcard{ aspect-ratio:auto; }
+    .showcard img{ position:relative; inset:auto; aspect-ratio:16/10; }
+    .showcard .scrim{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .showcard, .showcard img, .showcard .scrim, .showcard .base-tags, .showcard .detail{
+      transition:none;
+    }
+  }
+
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
   .tag{
     font-family:var(--font-mono); font-size:11.5px; color:var(--muted);
     border:1px solid var(--border); border-radius:5px; padding:4px 8px;
+    background:rgba(11,18,32,.4);
+  }
+  .project-stat{
+    font-family:var(--font-mono); font-size:13px; color:var(--amber);
   }
   .project-link{
-    margin-top:20px; display:inline-flex; align-items:center; gap:6px;
-    font-family:var(--font-mono); font-size:13px; color:var(--teal);
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--font-mono); font-size:12.5px; color:var(--teal);
   }
   .project-link:hover{ text-decoration:underline; }
 
@@ -329,122 +381,138 @@
   <section id="projects">
     <div class="section-head reveal">
       <p class="section-tag">Selected work</p>
-      <h2>Five projects, one thread: data → insight → action</h2>
-      <p>Built with synthetic data to keep client work confidential — each one mirrors a real problem I've solved in BI and CX roles.</p>
+      <h2>Six projects, one thread: data → insight → action</h2>
+      <p>Built with synthetic data to keep client work confidential — each one mirrors a real problem I've solved in BI and CX roles. Hover a card for details.</p>
     </div>
 
     <div class="project-grid">
 
-      <div class="project-card reveal">
-        <div class="project-media terminal">
-          <div class="term-box">
-            <div class="term-line">$ python app.py</div>
-            <div class="term-line term-q">Q: What was APAC revenue in 2024, by product?</div>
-            <div class="term-line" style="color:#5b6785;">   (generated: df[(df.region=='APAC') &amp; (df.date.dt.year==2024)].groupby('product').revenue.sum())</div>
-            <div class="term-line term-a">A: AI Insights Module   184,532.10</div>
-            <div class="term-line term-a">   Analytics Suite      201,044.55</div>
-            <div class="term-line term-a">   Reporting Pro        193,876.40</div>
-          </div>
-        </div>
-        <div class="project-body">
-          <div class="project-index">01 — AI Data Assistant</div>
-          <h3>Ask your data a question, get the answer and the code</h3>
-          <p>A natural-language interface built on the Claude API — the public version of an internal chatbot I designed at Telus Digital that cut ad hoc analyst requests by 60%. Every answer shows the exact pandas expression used, so nothing is a black box.</p>
-          <div class="tags">
+      <div class="showcard reveal" tabindex="0">
+        <img src="assets/poster-01.svg" alt="Abstract illustration of a chat interface generating pandas code">
+        <div class="scrim"></div>
+        <span class="index-tag">01</span>
+        <div class="content">
+          <h3>AI Data Assistant</h3>
+          <div class="base-tags">
             <span class="tag">Claude API</span>
             <span class="tag">Python</span>
             <span class="tag">Pandas</span>
           </div>
-          <a class="project-link" href="https://github.com/ayanm1990/ai-data-assistant" target="_blank" rel="noopener">View repository →</a>
+          <div class="detail">
+            <p>A natural-language interface built on the Claude API — the public version of an internal chatbot I designed at Telus Digital that cut ad hoc analyst requests by 60%. Every answer shows the exact pandas expression used.</p>
+            <div class="project-stat">60% fewer ad hoc analyst requests</div>
+            <div class="links">
+              <a class="project-link" href="https://github.com/ayanm1990/ai-data-assistant" target="_blank" rel="noopener">View repository →</a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-media"><img src="assets/etl-thumb.png" alt="Bar chart of total MRR by region"></div>
-        <div class="project-body">
-          <div class="project-index">02 — BI ETL Pipeline</div>
-          <h3>Messy sources in, analysis-ready model out</h3>
-          <p>Python pipeline joining a CRM export and support-ticket export — standardizing inconsistent region labels and date formats — into one clean account model ready for Power BI or Tableau.</p>
-          <div class="project-stat">500 accounts processed end-to-end</div>
-          <div class="tags">
+      <div class="showcard reveal" tabindex="0">
+        <img src="assets/poster-02.svg" alt="Abstract illustration of three data sources merging into one clean model">
+        <div class="scrim"></div>
+        <span class="index-tag">02</span>
+        <div class="content">
+          <h3>BI ETL Pipeline</h3>
+          <div class="base-tags">
             <span class="tag">Python</span>
             <span class="tag">SQL logic</span>
             <span class="tag">ETL</span>
           </div>
-          <a class="project-link" href="https://github.com/ayanm1990/bi-etl-pipeline" target="_blank" rel="noopener">View repository →</a>
+          <div class="detail">
+            <p>Python pipeline joining a CRM export and support-ticket export — standardizing inconsistent region labels and date formats — into one clean account model ready for Power BI or Tableau.</p>
+            <div class="project-stat">500 accounts processed end-to-end</div>
+            <div class="links">
+              <a class="project-link" href="https://github.com/ayanm1990/bi-etl-pipeline" target="_blank" rel="noopener">View repository →</a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-media"><img src="assets/cx-thumb.png" alt="Bar chart of churn rate by CSAT band"></div>
-        <div class="project-body">
-          <div class="project-index">03 — CX Analytics Dashboard</div>
-          <h3>Where CSAT drops, churn risk triples</h3>
-          <p>Analyzed 3,000 support tickets across channel, region, and issue type. Tickets with CSAT below 3 churn at 3.7× the rate of high-CSAT tickets — a clear case for a proactive save-play.</p>
-          <div class="tags">
+      <div class="showcard reveal" tabindex="0">
+        <img src="assets/poster-03.svg" alt="Abstract bar chart illustration highlighting a churn spike">
+        <div class="scrim"></div>
+        <span class="index-tag">03</span>
+        <div class="content">
+          <h3>CX Analytics Dashboard</h3>
+          <div class="base-tags">
             <span class="tag">Python</span>
             <span class="tag">Matplotlib</span>
             <span class="tag">CX Analytics</span>
           </div>
-          <a class="project-link" href="https://github.com/ayanm1990/cx-analytics-dashboard" target="_blank" rel="noopener">View repository →</a>
+          <div class="detail">
+            <p>Analyzed 3,000 support tickets across channel, region, and issue type. Tickets with CSAT below 3 churn at 3.7× the rate of high-CSAT tickets — a clear case for a proactive save-play.</p>
+            <div class="project-stat">3.7× churn on low-CSAT tickets</div>
+            <div class="links">
+              <a class="project-link" href="https://github.com/ayanm1990/cx-analytics-dashboard" target="_blank" rel="noopener">View repository →</a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-media"><img src="assets/forecast-thumb.png" alt="Line chart of actual vs forecast demand"></div>
-        <div class="project-body">
-          <div class="project-index">04 — Demand Forecasting</div>
-          <h3>An explainable forecast, not a black box</h3>
-          <p>Trend + seasonality regression, chosen deliberately over a heavier ML model — a number a Finance or Leadership audience can interrogate and trust, evaluated honestly on a holdout period.</p>
-          <div class="project-stat">3.1% MAPE on 6-month holdout</div>
-          <div class="tags">
+      <div class="showcard reveal" tabindex="0">
+        <img src="assets/poster-04.svg" alt="Abstract line chart illustration transitioning from actuals to a dashed forecast">
+        <div class="scrim"></div>
+        <span class="index-tag">04</span>
+        <div class="content">
+          <h3>Demand Forecasting</h3>
+          <div class="base-tags">
             <span class="tag">scikit-learn</span>
             <span class="tag">Forecasting</span>
           </div>
-          <a class="project-link" href="https://github.com/ayanm1990/demand-forecasting-model" target="_blank" rel="noopener">View repository →</a>
+          <div class="detail">
+            <p>Trend + seasonality regression, chosen deliberately over a heavier ML model — a number a Finance or Leadership audience can interrogate and trust, evaluated honestly on a holdout period.</p>
+            <div class="project-stat">3.1% MAPE on 6-month holdout</div>
+            <div class="links">
+              <a class="project-link" href="https://github.com/ayanm1990/demand-forecasting-model" target="_blank" rel="noopener">View repository →</a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-media"><img src="assets/automation-thumb.jpg" alt="Auto-generated PowerPoint business review slide"></div>
-        <div class="project-body">
-          <div class="project-index">05 — Weekly Review Automation</div>
-          <h3>The deck builds itself every Monday</h3>
-          <p>Reads a KPI export and auto-generates a full PowerPoint business review — summary table, per-team charts, and status flags — the same idea behind the AppSheet/Apps Script tools I've shipped at work.</p>
-          <div class="tags">
+      <div class="showcard reveal" tabindex="0">
+        <img src="assets/poster-05.svg" alt="Abstract illustration of a slide deck assembling itself">
+        <div class="scrim"></div>
+        <span class="index-tag">05</span>
+        <div class="content">
+          <h3>Weekly Review Automation</h3>
+          <div class="base-tags">
             <span class="tag">python-pptx</span>
             <span class="tag">Automation</span>
           </div>
-          <a class="project-link" href="https://github.com/ayanm1990/weekly-review-automation" target="_blank" rel="noopener">View repository →</a>
+          <div class="detail">
+            <p>Reads a KPI export and auto-generates a full PowerPoint business review — summary table, per-team charts, and status flags — the same idea behind the AppSheet/Apps Script tools I've shipped at work.</p>
+            <div class="project-stat">Zero manual slide-building, every Monday</div>
+            <div class="links">
+              <a class="project-link" href="https://github.com/ayanm1990/weekly-review-automation" target="_blank" rel="noopener">View repository →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcard reveal" tabindex="0">
+        <img src="assets/poster-06.svg" alt="Abstract illustration of an agent loop: plan, act, observe, answer, around a terminal">
+        <div class="scrim"></div>
+        <span class="index-tag">06</span>
+        <div class="content">
+          <h3>KPI Insights Agent</h3>
+          <div class="base-tags">
+            <span class="tag">LLM Agents</span>
+            <span class="tag">Python</span>
+            <span class="tag">Groq API</span>
+          </div>
+          <div class="detail">
+            <p>An autonomous financial/ops analyst assistant: the LLM chains real pandas tool calls instead of inventing numbers, then explains the "why" behind the figures in plain English.</p>
+            <div class="project-stat">Multi-step tool-calling with self-correction</div>
+            <div class="links">
+              <a class="project-link" href="https://github.com/ayanm1990/kpi-insights-agent" target="_blank" rel="noopener">View repository →</a>
+              <a class="project-link" href="https://kpi-insights-agent.streamlit.app/" target="_blank" rel="noopener">Live demo →</a>
+            </div>
+          </div>
         </div>
       </div>
 
     </div>
-  <div class="project-card reveal">
-  <div class="project-media terminal">
-    <div class="term-box">
-      <div class="term-line">$ python3 agent.py</div>
-      <div class="term-line term-q">Q: Compare operating margin between March and August, why did it change?</div>
-      <div class="term-line" style="color:#5b6785;">&nbsp;(tool calls: compare_periods → get_trend on cogs/opex)</div>
-      <div class="term-line term-a">A: Operating margin fell from 31.7% to 27.2% (-14.3%),</div>
-      <div class="term-line term-a">&nbsp;&nbsp;driven by COGS and opex growing faster than revenue.</div>
-    </div>
-  </div>
-  <div class="project-body">
-    <div class="project-index">06 — KPI Insights Agent</div>
-    <h3>An agent that plans, calculates, and explains — not guesses</h3>
-    <p>An autonomous financial/ops analyst assistant: the LLM chains real pandas tool calls (trend, compare, summarize) instead of inventing numbers, then explains the "why" behind the figures in plain English.</p>
-    <div class="project-stat">Multi-step tool-calling loop with self-correction</div>
-    <div class="tags">
-      <span class="tag">LLM Agents</span>
-      <span class="tag">Python</span>
-      <span class="tag">Groq API</span>
-      <span class="tag">Streamlit</span>
-    </div>
-    <a class="project-link" href="https://github.com/ayanm1990/kpi-insights-agent" target="_blank" rel="noopener">View repository →</a>
-    <a class="project-link" href="https://kpi-insights-agent.streamlit.app/" target="_blank" rel="noopener" style="margin-left:16px;">Live demo →</a>
-  </div>
-</div>
   </section>
 
   <!-- ABOUT -->
